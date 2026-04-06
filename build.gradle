@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'com.intuit.karate:karate-junit5:1.4.1'
+}
+
+test {
+    useJUnitPlatform()
+    // Enable Karate options from CLI
+    systemProperty "karate.options", System.getProperty("karate.options")
+    systemProperty "karate.env", System.getProperty("karate.env")
+
+    // Better logs in console
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
+}
+
